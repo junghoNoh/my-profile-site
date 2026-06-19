@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>김민준 | 프론트엔드 개발자</title>
+  <meta name="description" content="사용자 경험을 중시하는 프론트엔드 개발자 김민준의 프로필 사이트" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Tailwind 설정: violet 계열을 primary 강조색으로 등록 -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: {
+              50: '#f5f3ff', 100: '#ede9fe', 200: '#ddd6fe', 300: '#c4b5fd',
+              400: '#a78bfa', 500: '#8b5cf6', 600: '#7c3aed', 700: '#6d28d9',
+              800: '#5b21b6', 900: '#4c1d95',
+            },
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <!-- Google Fonts (Inter) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- 커스텀 스타일 -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body class="font-sans bg-white text-slate-800 antialiased">
+
+  <!-- ===================== 헤더 / 네비게이션 ===================== -->
+  <header class="fixed top-0 inset-x-0 z-50 bg-white/80 backdrop-blur-md border-b border-slate-100">
+    <nav class="max-w-5xl mx-auto px-6 h-16 flex items-center justify-between">
+      <!-- 로고 / 이름 -->
+      <a href="#home" class="text-2xl font-extrabold tracking-tight">
+        <span class="text-primary-600">MK</span><span class="text-slate-800">.dev</span>
+      </a>
+
+      <!-- 데스크톱 네비 링크 -->
+      <ul class="hidden md:flex items-center gap-8 ml-auto pl-12 text-base font-medium text-slate-600">
+        <li><a href="#about" class="hover:text-primary-600 transition-colors">소개</a></li>
+        <li><a href="#skills" class="hover:text-primary-600 transition-colors">기술</a></li>
+        <li><a href="#projects" class="hover:text-primary-600 transition-colors">프로젝트</a></li>
+        <li>
+          <a href="#contact" class="inline-flex items-center rounded-full bg-primary-600 px-4 py-2 text-white hover:bg-primary-700 transition-colors">
+            연락처
+          </a>
+        </li>
+      </ul>
+
+      <!-- 모바일 햄버거 버튼 -->
+      <button id="menu-btn" aria-label="메뉴 열기" aria-expanded="false"
+        class="md:hidden inline-flex items-center justify-center w-10 h-10 rounded-lg text-slate-700 hover:bg-slate-100 transition-colors">
+        <svg id="icon-open" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+        <svg id="icon-close" class="w-6 h-6 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+    </nav>
+
+    <!-- 모바일 토글 메뉴 -->
+    <div id="mobile-menu" class="hidden md:hidden border-t border-slate-100 bg-white">
+      <ul class="flex flex-col px-6 py-4 gap-1 text-sm font-medium text-slate-700">
+        <li><a href="#about" class="block rounded-lg px-3 py-2 hover:bg-slate-50 hover:text-primary-600 transition-colors">소개</a></li>
+        <li><a href="#skills" class="block rounded-lg px-3 py-2 hover:bg-slate-50 hover:text-primary-600 transition-colors">기술</a></li>
+        <li><a href="#projects" class="block rounded-lg px-3 py-2 hover:bg-slate-50 hover:text-primary-600 transition-colors">프로젝트</a></li>
+        <li><a href="#contact" class="block rounded-lg px-3 py-2 hover:bg-slate-50 hover:text-primary-600 transition-colors">연락처</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main>
+    <!-- ===================== Hero 섹션 ===================== -->
+    <!-- 여기를 본인 정보로 수정하세요 (이름 / 직업 / 캐치프레이즈) -->
+    <section id="home" class="relative overflow-hidden pt-32 pb-24 md:pt-44 md:pb-32">
+      <!-- 은은한 violet 그라데이션 블롭 -->
+      <div class="pointer-events-none absolute -top-24 -right-24 w-96 h-96 rounded-full bg-primary-200/40 blur-3xl"></div>
+      <div class="pointer-events-none absolute top-40 -left-24 w-80 h-80 rounded-full bg-primary-100/60 blur-3xl"></div>
+
+      <div class="relative max-w-5xl mx-auto px-6 text-center reveal">
+        <span class="inline-flex items-center gap-2 rounded-full border border-primary-200 bg-primary-50 px-4 py-1.5 text-sm font-medium text-primary-700">
+          <span class="w-2 h-2 rounded-full bg-primary-500"></span>
+          새로운 프로젝트를 찾고 있어요
+        </span>
+        <h1 class="mt-6 text-4xl md:text-6xl font-extrabold tracking-tight text-slate-900">
+          안녕하세요, <span class="text-primary-600">김민준</span>입니다
+        </h1>
+        <p class="mt-4 text-lg md:text-xl font-medium text-slate-600">
+          프론트엔드 개발자
+        </p>
+        <p class="mt-3 max-w-2xl mx-auto text-slate-500">
+          사용자 경험을 최우선으로 생각하며, 깔끔하고 접근성 높은 웹 인터페이스를 만듭니다.
+        </p>
+        <div class="mt-8 flex flex-wrap items-center justify-center gap-3">
+          <a href="#projects" class="rounded-full bg-primary-600 px-6 py-3 text-sm font-semibold text-white shadow-sm hover:bg-primary-700 transition-colors">
+            프로젝트 보기
+          </a>
+          <a href="#contact" class="rounded-full border border-slate-200 px-6 py-3 text-sm font-semibold text-slate-700 hover:border-primary-300 hover:text-primary-600 transition-colors">
+            연락하기
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== About 섹션 ===================== -->
+    <!-- 여기를 본인 정보로 수정하세요 (자기소개) -->
+    <section id="about" class="py-20 md:py-28 bg-slate-50/50">
+      <div class="max-w-5xl mx-auto px-6 reveal">
+        <p class="text-sm font-semibold uppercase tracking-wider text-primary-600">About</p>
+        <h2 class="mt-2 text-3xl md:text-4xl font-bold text-slate-900">소개</h2>
+        <div class="mt-6 max-w-3xl space-y-4 text-lg leading-relaxed text-slate-600">
+          <p>
+            저는 3년 차 프론트엔드 개발자로, 복잡한 문제를 단순하고 직관적인 인터페이스로 풀어내는 일을 좋아합니다.
+          </p>
+          <p>
+            React와 TypeScript를 주력으로 사용하며, 디자인 시스템과 접근성(a11y)에 깊은 관심을 가지고 있습니다.
+            새로운 기술을 배우고 팀과 지식을 나누는 과정에서 가장 큰 보람을 느낍니다.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== Skills 섹션 ===================== -->
+    <!-- 여기를 본인 정보로 수정하세요 (기술 스택) -->
+    <section id="skills" class="py-20 md:py-28">
+      <div class="max-w-5xl mx-auto px-6 reveal">
+        <p class="text-sm font-semibold uppercase tracking-wider text-primary-600">Skills</p>
+        <h2 class="mt-2 text-3xl md:text-4xl font-bold text-slate-900">기술 스택</h2>
+        <ul class="mt-8 flex flex-wrap gap-3">
+          <!-- 항목을 자유롭게 추가/삭제하세요 -->
+          <li class="rounded-xl border border-slate-200 bg-white px-4 py-2 text-sm font-medium text-slate-700 shadow-sm hover:border-primary-300 hover:text-primary-600 transition-colors">HTML</li>
+          <li class="rounded-xl border border-slate-200 bg-white px-4 py-2 text-sm font-medium text-slate-700 shadow-sm hover:border-primary-300 hover:text-primary-600 transition-colors">CSS</li>
+          <li class="rounded-xl border border-slate-200 bg-white px-4 py-2 text-sm font-medium text-slate-700 shadow-sm hover:border-primary-300 hover:text-primary-600 transition-colors">JavaScript</li>
+          <li class="rounded-xl border border-slate-200 bg-white px-4 py-2 text-sm font-medium text-slate-700 shadow-sm hover:border-primary-300 hover:text-primary-600 transition-colors">TypeScript</li>
+          <li class="rounded-xl border border-slate-200 bg-white px-4 py-2 text-sm font-medium text-slate-700 shadow-sm hover:border-primary-300 hover:text-primary-600 transition-colors">React</li>
+          <li class="rounded-xl border border-slate-200 bg-white px-4 py-2 text-sm font-medium text-slate-700 shadow-sm hover:border-primary-300 hover:text-primary-600 transition-colors">Tailwind CSS</li>
+          <li class="rounded-xl border border-slate-200 bg-white px-4 py-2 text-sm font-medium text-slate-700 shadow-sm hover:border-primary-300 hover:text-primary-600 transition-colors">Git</li>
+          <li class="rounded-xl border border-slate-200 bg-white px-4 py-2 text-sm font-medium text-slate-700 shadow-sm hover:border-primary-300 hover:text-primary-600 transition-colors">Figma</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ===================== Projects 섹션 ===================== -->
+    <!-- 여기를 본인 정보로 수정하세요 (프로젝트 카드 3개) -->
+    <section id="projects" class="py-20 md:py-28 bg-slate-50">
+      <div class="max-w-5xl mx-auto px-6 reveal">
+        <p class="text-sm font-semibold uppercase tracking-wider text-primary-600">Projects</p>
+        <h2 class="mt-2 text-3xl md:text-4xl font-bold text-slate-900">프로젝트</h2>
+
+        <div class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          <!-- 카드 1 -->
+          <article class="group flex flex-col rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition-all duration-300 hover:-translate-y-2 hover:border-primary-300 hover:shadow-xl hover:shadow-primary-100">
+            <div class="flex h-12 w-12 items-center justify-center rounded-xl bg-primary-50 text-primary-600 transition-colors duration-300 group-hover:bg-primary-600 group-hover:text-white">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+            </div>
+            <h3 class="mt-5 text-lg font-bold text-slate-900">할 일 관리 앱</h3>
+            <p class="mt-2 flex-1 text-sm leading-relaxed text-slate-600">
+              드래그 앤 드롭과 로컬 스토리지를 활용한 직관적인 To-Do 애플리케이션입니다.
+            </p>
+            <div class="mt-4 flex flex-wrap gap-2">
+              <span class="rounded-md bg-primary-50 px-2 py-1 text-xs font-medium text-primary-700">React</span>
+              <span class="rounded-md bg-primary-50 px-2 py-1 text-xs font-medium text-primary-700">TypeScript</span>
+            </div>
+            <div class="mt-5 flex gap-4 text-sm font-semibold">
+              <a href="#" class="text-primary-600 hover:text-primary-700">데모 →</a>
+              <a href="#" class="text-slate-500 hover:text-slate-700">GitHub</a>
+            </div>
+          </article>
+
+          <!-- 카드 2 -->
+          <article class="group flex flex-col rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition-all duration-300 hover:-translate-y-2 hover:border-primary-300 hover:shadow-xl hover:shadow-primary-100">
+            <div class="flex h-12 w-12 items-center justify-center rounded-xl bg-primary-50 text-primary-600 transition-colors duration-300 group-hover:bg-primary-600 group-hover:text-white">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 15a4 4 0 004 4h9a5 5 0 10-.1-9.999 5.002 5.002 0 10-9.78 2.096A4.001 4.001 0 003 15z"/></svg>
+            </div>
+            <h3 class="mt-5 text-lg font-bold text-slate-900">날씨 대시보드</h3>
+            <p class="mt-2 flex-1 text-sm leading-relaxed text-slate-600">
+              공개 API를 연동해 도시별 실시간 날씨와 예보를 시각화한 대시보드입니다.
+            </p>
+            <div class="mt-4 flex flex-wrap gap-2">
+              <span class="rounded-md bg-primary-50 px-2 py-1 text-xs font-medium text-primary-700">JavaScript</span>
+              <span class="rounded-md bg-primary-50 px-2 py-1 text-xs font-medium text-primary-700">API</span>
+            </div>
+            <div class="mt-5 flex gap-4 text-sm font-semibold">
+              <a href="#" class="text-primary-600 hover:text-primary-700">데모 →</a>
+              <a href="#" class="text-slate-500 hover:text-slate-700">GitHub</a>
+            </div>
+          </article>
+
+          <!-- 카드 3 -->
+          <article class="group flex flex-col rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition-all duration-300 hover:-translate-y-2 hover:border-primary-300 hover:shadow-xl hover:shadow-primary-100">
+            <div class="flex h-12 w-12 items-center justify-center rounded-xl bg-primary-50 text-primary-600 transition-colors duration-300 group-hover:bg-primary-600 group-hover:text-white">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+            </div>
+            <h3 class="mt-5 text-lg font-bold text-slate-900">포트폴리오 사이트</h3>
+            <p class="mt-2 flex-1 text-sm leading-relaxed text-slate-600">
+              Tailwind CSS로 제작한 반응형 개인 포트폴리오 웹사이트입니다.
+            </p>
+            <div class="mt-4 flex flex-wrap gap-2">
+              <span class="rounded-md bg-primary-50 px-2 py-1 text-xs font-medium text-primary-700">HTML</span>
+              <span class="rounded-md bg-primary-50 px-2 py-1 text-xs font-medium text-primary-700">Tailwind</span>
+            </div>
+            <div class="mt-5 flex gap-4 text-sm font-semibold">
+              <a href="#" class="text-primary-600 hover:text-primary-700">데모 →</a>
+              <a href="#" class="text-slate-500 hover:text-slate-700">GitHub</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== Contact 섹션 ===================== -->
+    <!-- 여기를 본인 정보로 수정하세요 (이메일 / GitHub 링크) -->
+    <section id="contact" class="py-20 md:py-28">
+      <div class="max-w-5xl mx-auto px-6 text-center reveal">
+        <p class="text-sm font-semibold uppercase tracking-wider text-primary-600">Contact</p>
+        <h2 class="mt-2 text-3xl md:text-4xl font-bold text-slate-900">함께 일해요</h2>
+        <p class="mt-4 max-w-xl mx-auto text-slate-600">
+          새로운 기회나 협업 제안은 언제든 환영합니다. 편하게 연락 주세요!
+        </p>
+        <div class="mt-8 flex flex-wrap items-center justify-center gap-6">
+          <a href="mailto:noojun10@metanet.co.kr"
+            class="inline-flex items-center gap-2 rounded-full bg-primary-600 px-6 py-3 text-sm font-semibold text-white shadow-sm hover:bg-primary-700 transition-colors">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+            이메일 보내기
+          </a>
+          <a href="https://github.com/" target="_blank" rel="noopener noreferrer"
+            class="inline-flex items-center gap-2 rounded-full border border-slate-200 px-6 py-3 text-sm font-semibold text-slate-700 hover:border-primary-300 hover:text-primary-600 transition-colors">
+            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 .5C5.73.5.5 5.73.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56v-2c-3.2.7-3.88-1.54-3.88-1.54-.53-1.34-1.3-1.7-1.3-1.7-1.06-.72.08-.71.08-.71 1.17.08 1.79 1.2 1.79 1.2 1.04 1.78 2.73 1.27 3.4.97.11-.75.41-1.27.74-1.56-2.55-.29-5.23-1.28-5.23-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11 11 0 015.79 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.69 5.39-5.25 5.68.42.36.8 1.08.8 2.18v3.23c0 .31.21.68.8.56A11.51 11.51 0 0023.5 12C23.5 5.73 18.27.5 12 .5z"/></svg>
+            GitHub
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================== 푸터 ===================== -->
+  <footer class="border-t border-slate-100 py-16">
+    <p class="text-center text-sm text-slate-400">
+      © 2026 김민준. All rights reserved.
+    </p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

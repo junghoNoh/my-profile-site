@@ -1,0 +1,46 @@
+/* ===================================================================
+   커스텀 스타일 — Tailwind로 표현하기 어려운 부분만 보강합니다.
+   대부분의 스타일은 index.html의 Tailwind 유틸리티 클래스로 처리됩니다.
+   =================================================================== */
+
+/* 네비 링크 클릭 시 부드러운 스크롤 */
+html {
+  scroll-behavior: smooth;
+}
+
+/* 모션을 줄이도록 설정한 사용자는 부드러운 스크롤/애니메이션 비활성화 */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* sticky 헤더(높이 4rem)에 가려지지 않도록 섹션 앵커 위치 보정 */
+section[id] {
+  scroll-margin-top: 5rem;
+}
+
+/* -------------------------------------------------------------------
+   스크롤 등장(fade-in) 애니메이션
+   .reveal: 초기 상태(투명 + 살짝 아래)
+   .is-visible: 화면에 들어왔을 때(스크립트가 부여) — 제자리로 부드럽게 등장
+   ------------------------------------------------------------------- */
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* 모션 최소화 선호 시 애니메이션 없이 바로 표시 */
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
